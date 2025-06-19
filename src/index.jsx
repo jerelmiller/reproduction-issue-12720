@@ -1,16 +1,12 @@
 /*** APP ***/
-import React, {useEffect, useState} from "react";
+import React, { useEffect, useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { createRoot } from "react-dom/client";
-import {
-  ApolloProvider,
-  gql,
-  useQuery,
-} from "@apollo/client";
+import { ApolloProvider, gql, useQuery } from "@apollo/client/react";
 
 import { Layout } from "./layout.jsx";
 import "./index.css";
-import {Mutations} from "./mutations.jsx";
+import { Mutations } from "./mutations.jsx";
 import client from "./client.js";
 
 const ALL_PEOPLE = gql`
@@ -20,29 +16,29 @@ const ALL_PEOPLE = gql`
       name
     }
   }
-`
+`;
 
 function App() {
-  const [test, setTest] = useState('test')
-  const [isDone, setIsDone] = useState(false)
+  const [test, setTest] = useState("test");
+  const [isDone, setIsDone] = useState(false);
 
   useEffect(() => {
     if (!isDone) {
-      setTest('')
+      setTest("");
       setIsDone(true);
     } else {
-      setTest('test');
+      setTest("test");
     }
   }, [isDone]);
 
   const { loading, data, previousData } = useQuery(ALL_PEOPLE, {
-    fetchPolicy: 'cache-and-network',
-    variables: {test},
+    fetchPolicy: "cache-and-network",
+    variables: { test },
     skip: !test, // Skip the query if test is empty
   });
 
   const records = data?.people ?? previousData?.people ?? [];
-  console.log("data", !test, records);
+  console.log({ skip: !test, records, loading, data });
 
   return (
     <main>
@@ -62,7 +58,6 @@ function App() {
   );
 }
 
-
 const container = document.getElementById("root");
 const root = createRoot(container);
 
@@ -75,5 +70,5 @@ root.render(
         </Route>
       </Routes>
     </Router>
-  </ApolloProvider>
+  </ApolloProvider>,
 );
